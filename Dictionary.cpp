@@ -121,3 +121,80 @@ bool Dictionary::hasChanges()
 {
     return changed;
 }
+
+bool Dictionary::addWord(string word, int freq)
+{
+    word = rules.clean(word);
+    if (word == "" || rules.isNumber(word) || freq < 1)
+        return false;
+    if (!words.insert(word, "", freq))
+        return false;
+
+    rebuildVariants();
+    changed = true;
+    return true;
+}
+
+// after deleting we rebuild the variants table, because another word
+// with the same skeleton might have to take the place of the deleted one
+bool Dictionary::deleteWord(string word)
+{
+    word = rules.clean(word);
+    if (!words.remove(word))
+        return false;
+
+    rebuildVariants();
+    changed = true;
+    return true;
+}
+
+// the frequency stays the same, only the spelling changes
+bool Dictionary::respell(string oldWord, string newWord)
+{
+    oldWord = rules.clean(oldWord);
+    newWord = rules.clean(newWord);
+    if (newWord == "" || rules.isNumber(newWord))
+        return false;
+
+    int slot = words.find(oldWord);
+    if (slot == -1 || words.find(newWord) != -1)
+        return false;
+
+    int freq = words.getEntry(slot).freq;
+    words.remove(oldWord);
+    words.insert(newWord, "", freq);
+
+    rebuildVariants();
+    changed = true;
+    return true;
+}
+
+// called by the spell checker every time a word shows up in a sentence
+void Dictionary::increaseFreq(string word)
+{
+    int slot = words.find(rules.clean(word));
+    if (slot == -1)
+        return;
+    words.setFreq(slot, words.getEntry(slot).freq + 1);
+    changed = true;
+}
+
+bool Dictionary::save(string fileName)
+{
+    ofstream file(fileName);
+    if (!file.is_open())
+        return false;
+
+    file << "# one word per line: preferred spelling then frequency" << endl;
+    file << "# lines starting with # are skipped" << endl;
+
+    vector<Entry> all = words.getAllEntries();
+    for (int i = 0; i < (int)all.size(); i++)
+    {
+        file << all[i].key << " " << all[i].freq << endl;
+    }
+
+    file.close();
+    changed = false;
+    return true;
+}
