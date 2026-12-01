@@ -132,6 +132,53 @@ void HashTable::grow()
     }
 }
 
+// we can't set the slot back to EMPTY, a word that was pushed past this slot
+// by linear probing would not be found anymore because find() stops at EMPTY
+bool HashTable::remove(string key)
+{
+    int slot = find(key);
+    if (slot == -1)
+        return false;
+
+    table[slot].state = DELETED;
+    table[slot].key = "";
+    table[slot].value = "";
+    table[slot].freq = 0;
+    count--;
+    deletedCount++;
+    return true;
+}
+
+// for every word, count how many slots we look at until we find it
+void HashTable::getProbeStats(double& average, int& maximum)
+{
+    int size = table.size();
+    int total = 0;
+    maximum = 0;
+
+    for (int i = 0; i < size; i++)
+    {
+        if (table[i].state != USED)
+            continue;
+
+        int slot = hash(table[i].key);
+        int probes = 1;
+        while (slot != i)
+        {
+            slot = (slot + 1) % size;
+            probes++;
+        }
+        total += probes;
+        if (probes > maximum)
+            maximum = probes;
+    }
+
+    if (count == 0)
+        average = 0;
+    else
+        average = (double)total / count;
+}
+
 Entry HashTable::getEntry(int slot)
 {
     return table[slot];
