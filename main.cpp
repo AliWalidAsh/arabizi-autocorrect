@@ -8,10 +8,42 @@ how to build and run, limitations and AI usage log go here)
 */
 
 #include <iostream>
+#include <fstream>
+#include "Dictionary.h"
+#include "Menu.h"
 using namespace std;
+
+// the program can be started from the project folder or from Qt Creator's
+// build folder, so we try the data folder in a few places before asking
+string findDictionary()
+{
+    string places[3] = {"data/dictionary.txt", "../data/dictionary.txt", "../../data/dictionary.txt"};
+    for (int i = 0; i < 3; i++)
+    {
+        ifstream test(places[i]);
+        if (test.is_open())
+            return places[i];
+    }
+    return "";
+}
 
 int main()
 {
-    cout << "Arabizi Autocorrect" << endl;
+    Dictionary dict;
+    string fileName = findDictionary();
+
+    while (fileName == "" || !dict.load(fileName))
+    {
+        cout << "Could not find the dictionary file. Type its path (or q to quit): ";
+        if (!getline(cin, fileName) || fileName == "q")
+            return 0;
+    }
+
+    cout << "Loaded " << dict.getTable().getCount() << " words from " << fileName << endl;
+
+    Menu menu(&dict, fileName);
+    menu.run();
+
+    cout << "Bye" << endl;
     return 0;
 }

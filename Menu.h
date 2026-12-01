@@ -15,9 +15,13 @@ private:
     SpellChecker checker;
     Suggester suggester;
     string fileName;
+    bool inputClosed;
 
     string readLine(string message);
     int readNumber(string message);
+    void printMenu();
+    void showStats();
+    void askToSave();
 
 public:
     Menu(Dictionary* d, string file);
