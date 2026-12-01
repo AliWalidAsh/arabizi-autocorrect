@@ -1,0 +1,2 @@
+# one word per line: preferred spelling then frequency
+# lines starting with # are skipped
