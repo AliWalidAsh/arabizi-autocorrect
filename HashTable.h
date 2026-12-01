@@ -33,6 +33,8 @@ private:
     int collisions;
 
     int hash(string key);
+    int letterCode(char c);
+    int nextPrime(int n);
     void grow();
 
 public:
