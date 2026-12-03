@@ -1,0 +1,30 @@
+# one sentence per line
+# correct words
+ana 3ayez ahwa
+enta fein delwa2ty
+ezayak ya sa7by
+# dropped vowels
+ana 3ayz akl
+bkra 3andy emte7an
+# swapped vowels
+el akl mish 7elw
+# stretched letters
+el mo7adra kteeeer awy
+# digits and letters
+el gaw helw khalas
+# french spelling
+choukran ya doctor
+# endings
+ahwah fy el beit
+# numbers and punctuation
+OK, yalla!!! 2026
+# English mix-ins
+3andy meeting w deadline bokra
+the project link
+# unknown words with close suggestions
+ana 3ayex akol
+el emte7ann sa3b
+meetimg bokra
+# no close word
+qzxvtrp
+blorptfg zzzzqj

@@ -19,3 +19,12 @@ HEADERS += \
     Suggester.h \
     SpellChecker.h \
     Menu.h
+
+CONFIG += file_copies
+COPIES += datafiles
+datafiles.files = $$files($$PWD/data/*.txt)
+datafiles.path = $$OUT_PWD/data
+
+DISTFILES += \
+    data/dictionary.txt \
+    data/test_sentences.txt
