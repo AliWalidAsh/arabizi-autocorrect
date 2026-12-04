@@ -6,3 +6,4 @@ release/
 *.o
 Makefile*
 .qmake.stash
+.qtcreator/*.user
