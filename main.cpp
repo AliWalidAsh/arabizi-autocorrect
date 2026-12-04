@@ -42,16 +42,29 @@ Collisions use linear probing. Deleting a word only marks its slot as DELETED
 (a tombstone), because if we emptied it a search for a word placed after it
 would stop early and miss it. When (used + deleted) / size goes over 0.5 the
 table grows to the next prime after 2 * size and everything is inserted again,
-which also throws the tombstones away. Menu option 8 shows the load factor, the
+which also throws the tombstones away. We picked 0.5 because with linear
+probing the filled slots join into long runs, and past half full the number
+of probes goes up fast. Tombstones are counted too because a search has to
+walk over them like over a used slot. Menu option 8 shows the load factor, the
 collisions and the average and longest probe.
 
 HOW WE BUILT THE DICTIONARY
 330 everyday words in 10 groups: greetings, people, question words, time,
 verbs, feelings, uni/work, food/places, fillers and English mix-ins.
-Every word starts with frequency 1. Each time a word appears in a checked
-file its frequency goes up by 1, so after checking our chat exports and saving,
-frequency = 1 + times used.
-TODO: say who reviewed the word list and whether the chat exports were run.
+File format: one word per line, "word frequency". Lines starting with # are
+comments (we use them to name the groups).
+The starting frequency of each word is our own rating from 1 to 10 of how
+often we see it in our chats:
+10  in almost every message (ana, el, ya, w, mesh, 3ayez, keda, bas, ok)
+ 9  in most conversations (eh, leh, fein, tamam, la2, bokra, yalla, 5alas)
+ 8  several times a day (ezayak, 7elw, awy, ktir, akol, sa3a, exam, link)
+ 7  every day (ashoof, ta3ban, sa3b, mo7adra, deadline, uber, delivery)
+ 5  sometimes (the default for anything we didn't place higher or lower)
+ 3  not often (days of the week, family words, most foods and places)
+ 2  rare (el5eer, teslam, bashmohandes, zamalek, terminal, moratab)
+After that, every time a word appears in a checked
+sentence its frequency goes up by 1 (F7), so the numbers move towards how
+the user really writes.
 
 VARIANT KINDS (all words with the same skeleton match)
 dropped vowels       3ayz     -> 3ayez
@@ -67,6 +80,9 @@ vowels (a leading vowel becomes _).
 HOW SUGGESTIONS ARE RANKED
 d = the smaller edit distance, between the words or between their skeletons.
 A word is kept if d <= 1, 2 or 3 for typed words of 1-4, 5-8 or 9+ letters.
+If the typed word's skeleton has 3 letters or less, the skeleton distance only
+counts when it is 0 or 1, because 2 changes in 3 consonants is a different word.
+If no word is kept we print "no close word in the dictionary".
 score = d - 0.5 * log10(frequency + 1), lowest first, ties alphabetical.
 The best 3 are shown.
 

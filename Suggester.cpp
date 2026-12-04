@@ -66,11 +66,19 @@ vector<string> Suggester::suggest(Dictionary& dict, string word)
     vector<Entry> all = dict.getAllWords();
     vector<Candidate> found;
 
+    // a skeleton of 3 letters or less is only a few consonants, so 2 changes
+    // there make a different word (zzzzqj -> zqj was matching quiz -> qz)
+    int skelLimit = limit;
+    if (skel.length() <= 3)
+        skelLimit = 1;
+
     for (int i = 0; i < (int)all.size(); i++)
     {
         // comparing the skeletons too forgives differences in spelling style
-        int distance = min(editDistance(word, all[i].key),
-                           editDistance(skel, rules.skeleton(all[i].key)));
+        int distance = editDistance(word, all[i].key);
+        int skelDistance = editDistance(skel, rules.skeleton(all[i].key));
+        if (skelDistance <= skelLimit && skelDistance < distance)
+            distance = skelDistance;
         if (distance > limit)
             continue;
 
