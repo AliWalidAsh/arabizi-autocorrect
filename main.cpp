@@ -107,6 +107,8 @@ KNOWN LIMITATIONS
 
 AI USAGE LOG
 2026-12-03, Claude (Anthropic): wrote the draft word list, the draft test sentences and the draft of this comment.
+Word list chat (separate thread, as the brief asks):
+https://claude.ai/share/82248f54-c6ce-43c7-bdd5-dc879061809c
 
 ChatGPT (free, aliwalid@aucegypt.edu), one thread:
 https://chatgpt.com/share/6b0fec8b-a4e4-83ea-a06d-6f9bf97e40bf
